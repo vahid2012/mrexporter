@@ -31,7 +31,6 @@ const structuredData = [
       '@type': 'ContactPoint',
       telephone: '+98-914-340-3431',
       contactType: 'sales',
-      contactOption: 'https://schema.org/WhatsApp',
       availableLanguage: ['English', 'Persian'],
     },
   },
@@ -128,6 +127,12 @@ const structuredData = [
       <div id="search-results" class="search-results" hidden aria-live="polite"></div>
     </div>
   </section>
+
+  <div id="search-index" hidden aria-hidden="true">
+    {allProducts.map((product) => (
+      <a href={`/products/${product.slug}`}><h3>{product.name}</h3><span>{product.category} HS {product.hsCode} {product.tagline}</span></a>
+    ))}
+  </div>
 
   <section class="trust-bar" aria-label="Our sourcing approach">
     <div><span class="trust-icon">⌖</span><span><b>Product-led sourcing</b><small>Clear product scope</small></span></div>
