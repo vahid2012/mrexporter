@@ -22,11 +22,13 @@ const groupedCategories = categories.map((category) => ({
     <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
       <span></span><span></span><span></span>
     </button>
+    <button class="nav-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
     <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+      <div class="mobile-nav-head"><span>MENU</span><button class="nav-close" type="button" aria-label="Close navigation menu">✕</button></div>
       <a href="/" class="nav-link">Home</a>
       <a href="/products" class="nav-link">Products</a>
       <div class="nav-group">
-        <button class="nav-link nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Industries <span class="chevron">⌄</span></button>
+        <button class="nav-link nav-trigger" type="button" aria-expanded="false" aria-haspopup="true"><span>Industries</span><span class="chevron">⌄</span></button>
         <div class="mega-menu">
           <div class="mega-intro">
             <span class="mega-kicker">SOURCE FROM IRAN</span>
@@ -59,23 +61,38 @@ const groupedCategories = categories.map((category) => ({
   const headerElement = document.querySelector<HTMLElement>('.site-header');
   const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const nav = document.querySelector<HTMLElement>('.main-nav');
+  const navBackdrop = document.querySelector<HTMLButtonElement>('.nav-backdrop');
+  const navClose = document.querySelector<HTMLButtonElement>('.nav-close');
   const industryTrigger = document.querySelector<HTMLButtonElement>('.nav-trigger');
   const navGroup = document.querySelector<HTMLElement>('.nav-group');
+  const mobileQuery = window.matchMedia('(max-width: 800px)');
 
   const closeMenu = () => {
     menuToggle?.setAttribute('aria-expanded', 'false');
     menuToggle?.setAttribute('aria-label', 'Open navigation menu');
     nav?.classList.remove('is-open');
+    navBackdrop?.classList.remove('is-visible');
     industryTrigger?.setAttribute('aria-expanded', 'false');
     navGroup?.classList.remove('is-expanded');
+    document.body.classList.remove('nav-locked');
+  };
+
+  const openMenu = () => {
+    menuToggle?.setAttribute('aria-expanded', 'true');
+    menuToggle?.setAttribute('aria-label', 'Close navigation menu');
+    nav?.classList.add('is-open');
+    navBackdrop?.classList.add('is-visible');
+    document.body.classList.add('nav-locked');
+    navClose?.focus();
   };
 
   menuToggle?.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
-    nav?.classList.toggle('is-open', !isOpen);
+    if (menuToggle.getAttribute('aria-expanded') === 'true') closeMenu();
+    else openMenu();
   });
+
+  navClose?.addEventListener('click', closeMenu);
+  navBackdrop?.addEventListener('click', closeMenu);
 
   industryTrigger?.addEventListener('click', () => {
     const isOpen = industryTrigger.getAttribute('aria-expanded') === 'true';
@@ -88,10 +105,21 @@ const groupedCategories = categories.map((category) => ({
   });
 
   document.addEventListener('click', (event) => {
-    if (headerElement && !headerElement.contains(event.target as Node)) closeMenu();
+    if (!mobileQuery.matches && headerElement && !headerElement.contains(event.target as Node)) {
+      navGroup?.classList.remove('is-expanded');
+      industryTrigger?.setAttribute('aria-expanded', 'false');
+    }
   });
 
   nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+
+  mobileQuery.addEventListener('change', (event) => {
+    closeMenu();
+    if (!event.matches) {
+      nav?.classList.remove('is-open');
+      navBackdrop?.classList.remove('is-visible');
+    }
+  });
 </script>
 
 <style>
@@ -106,7 +134,8 @@ const groupedCategories = categories.map((category) => ({
 .main-nav{display:flex;align-items:center;gap:.2rem}
 .nav-link{display:flex;align-items:center;gap:.45rem;padding:.75rem .75rem;border:0;background:transparent;text-decoration:none;color:#29404b;font:inherit;font-size:.79rem;font-weight:700;white-space:nowrap;cursor:pointer}
 .nav-link:hover,.nav-group:focus-within>.nav-link,.nav-group.is-expanded>.nav-link{color:#087b7c}
-.chevron{font-size:1rem;color:#9aabac}
+.chevron{font-size:1rem;color:#9aabac;transition:transform .2s}
+.nav-group.is-expanded .chevron{transform:rotate(180deg)}
 .nav-group{position:static}
 .mega-menu{position:absolute;top:100%;left:0;right:0;margin:0 auto;width:min(1160px,calc(100vw - 3rem));background:#fff;border-top:2px solid #d7b15f;box-shadow:0 22px 50px rgba(8,35,49,.16);padding:1.8rem;display:grid;grid-template-columns:230px 1fr;gap:2rem;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s}
 .nav-group:hover .mega-menu,.nav-group:focus-within .mega-menu,.nav-group.is-expanded .mega-menu{opacity:1;visibility:visible;transform:translateY(0)}
@@ -123,12 +152,48 @@ const groupedCategories = categories.map((category) => ({
 .mega-product:hover{color:#0b8381}
 .nav-cta{display:flex;align-items:center;gap:.7rem;background:#d7b15f;color:#122e3c;padding:.78rem 1rem;text-decoration:none;font-size:.76rem;font-weight:850;white-space:nowrap;transition:background .2s}
 .nav-cta:hover{background:#e9c978}.nav-cta span{font-size:1rem}
-.menu-toggle{display:none;border:1px solid #dce6e5;background:#fff;width:42px;height:40px;padding:9px;cursor:pointer}
-.menu-toggle span{display:block;height:2px;background:#173847;margin:4px 0;transition:transform .2s,opacity .2s}
-@media(max-width:1050px){.main-header{min-height:74px}.main-nav{gap:0}.nav-link{padding:.7rem .5rem;font-size:.74rem}.nav-cta{padding:.7rem .75rem}.mega-menu{grid-template-columns:190px 1fr;padding:1.2rem}.mega-categories{gap:1rem}}
-@media(max-width:800px){.utility-inner{min-height:30px}.utility-inner>span{font-size:.55rem}.main-header{position:relative;min-height:70px}.menu-toggle{display:block;margin-left:auto}.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(6px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-6px) rotate(-45deg)}
-.main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-top:1px solid #e6eceb;box-shadow:0 18px 28px rgba(8,35,49,.12);padding:.8rem 1.2rem 1.2rem;align-items:stretch;flex-direction:column;gap:.1rem;max-height:calc(100vh - 100px);overflow-y:auto}
-.main-nav.is-open{display:flex}.nav-link{width:100%;justify-content:space-between;padding:.85rem .5rem;font-size:.85rem;border-bottom:1px solid #f0f3f2}.nav-group{position:static}.mega-menu{position:static;width:100%;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-top:1px solid #edf1f0;padding:1rem 0;grid-template-columns:1fr;background:#f7f9f8;transition:none}.nav-group:hover .mega-menu{opacity:1;visibility:visible;transform:none}.nav-group.is-expanded .mega-menu{display:grid}.mega-intro{display:none}.mega-categories{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 .6rem;gap:1rem}.nav-cta{justify-content:center;margin-top:.6rem;padding:.9rem}}
-@media(max-width:480px){.header-container{padding-left:1rem;padding-right:1rem}.utility-inner>span{max-width:55%;line-height:1.3}.utility-inner>div{font-size:.57rem;gap:.4rem}.brand img{width:160px}.mega-categories{grid-template-columns:1fr 1fr;gap:.9rem}.mega-category-title{font-size:.7rem}.mega-category-title small{font-size:.56rem}.mega-product{font-size:.66rem}}
-@media(prefers-reduced-motion:reduce){.mega-menu,.menu-toggle span{transition:none}}
+.menu-toggle,.mobile-nav-head,.nav-backdrop{display:none}
+.menu-toggle{border:1px solid #dce6e5;background:#fff;width:44px;height:44px;padding:10px;cursor:pointer;border-radius:3px}
+.menu-toggle span{display:block;height:2px;background:#173847;margin:5px 0;transition:transform .2s,opacity .2s}
+.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.nav-close{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:3px;width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+@media(max-width:1050px) and (min-width:801px){.main-header{min-height:74px}.main-nav{gap:0}.nav-link{padding:.7rem .5rem;font-size:.74rem}.nav-cta{padding:.7rem .75rem}.mega-menu{grid-template-columns:190px 1fr;padding:1.2rem}.mega-categories{gap:1rem}}
+@media(max-width:800px){
+  .header-container{padding-left:1.15rem;padding-right:1.15rem}
+  .utility-inner{min-height:31px}.utility-inner>span{font-size:.55rem;letter-spacing:.08em}
+  .main-header{position:relative;min-height:70px}
+  .brand img{width:165px}
+  .menu-toggle{display:block;margin-left:auto}
+  .nav-backdrop{display:block;position:fixed;inset:0;z-index:101;border:0;background:rgba(4,20,29,.58);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+  .nav-backdrop.is-visible{opacity:1;visibility:visible}
+  .main-nav{display:flex;position:fixed;z-index:102;top:0;right:0;bottom:0;width:min(88vw,390px);height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:#fff;box-shadow:-18px 0 50px rgba(4,20,29,.18);padding:0 1.15rem 1.5rem;align-items:stretch;flex-direction:column;gap:0;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+  .main-nav.is-open{transform:translateX(0);visibility:visible}
+  .mobile-nav-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -1.15rem 1rem;padding:1rem 1.15rem;background:#082536;color:#d9b867;font-size:.7rem;font-weight:850;letter-spacing:.16em}
+  .nav-link{width:100%;min-height:52px;justify-content:space-between;padding:.85rem .15rem;font-size:.94rem;border-bottom:1px solid #edf1f0}
+  .nav-group{position:static}
+  .nav-trigger{font-weight:800}
+  .mega-menu{position:static;width:100%;margin:0;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-bottom:1px solid #e8eeec;padding:.35rem 0 1rem;grid-template-columns:1fr;gap:0;background:#f7f9f8;transition:none}
+  .nav-group.is-expanded .mega-menu{display:grid}
+  .nav-group:hover .mega-menu{opacity:1;visibility:visible;transform:none}
+  .mega-intro{display:none}
+  .mega-categories{display:grid;grid-template-columns:1fr;gap:0;padding:0 .75rem}
+  .mega-category{padding:.65rem 0;border-bottom:1px solid #e6ecea}
+  .mega-category:last-child{border-bottom:0}
+  .mega-category-title{align-items:center;font-size:.83rem;padding:.25rem 0 .6rem;margin:0;border:0}
+  .mega-category-title small{font-size:.65rem}
+  .mega-product{font-size:.78rem;padding:.48rem .15rem;line-height:1.4}
+  .nav-cta{justify-content:center;margin-top:1.2rem;padding:1rem;font-size:.88rem;min-height:50px}
+  body.nav-locked{overflow:hidden}
+}
+@media(max-width:420px){
+  .utility-inner{gap:.35rem}.utility-inner>span{max-width:48%;line-height:1.3}
+  .utility-inner>div{font-size:.58rem;gap:.35rem;white-space:nowrap}
+  .header-container{padding-left:.9rem;padding-right:.9rem}
+  .brand img{width:150px}
+  .main-nav{width:min(92vw,390px);padding-left:1rem;padding-right:1rem}
+  .mobile-nav-head{margin-left:-1rem;margin-right:-1rem;padding-left:1rem;padding-right:1rem}
+}
+@media(prefers-reduced-motion:reduce){.mega-menu,.menu-toggle span,.main-nav,.nav-backdrop,.chevron{transition:none}}
 </style>
