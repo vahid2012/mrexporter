@@ -5,6 +5,7 @@ import { industrialProducts } from './products-industrial';
 import { metalsProducts } from './products-metals';
 import { handicraftProducts } from './products-handicrafts';
 import { constructionProducts } from './products-construction';
+import { requestedExportProducts } from './products-requested';
 
 export const allProducts: Product[] = [
   ...petrochemicalProducts,
@@ -13,6 +14,7 @@ export const allProducts: Product[] = [
   ...constructionProducts,
   ...foodProducts,
   ...handicraftProducts,
+  ...requestedExportProducts,
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
