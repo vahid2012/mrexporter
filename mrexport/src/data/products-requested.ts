@@ -51,7 +51,7 @@ export const requestedExportProducts: Product[] = [
       { heading: '7. How to request a bitumen quotation', paragraphs: [
         'Send the exact grade and standard, required quantity in metric tonnes, packaging preference, destination country and port, target delivery period and requested Incoterm. Attach a specification sheet or tender document if available. If you are uncertain about the grade, describe the end use and the road authority or project standard so that the technical requirement can be clarified before a price is discussed.',
         'Mr Exporter can use the inquiry to establish whether the request is sufficiently defined for supplier evaluation. A quotation should be treated as subject to final confirmation of product availability, specification, origin, export permissions, shipping feasibility and payment compliance. No production capacity, stock position, certification or delivery date should be assumed until supported by current documents.'
-      ]}
+      ]},
 
       { heading: '8. Understanding delivered cost and price formation', paragraphs: [
         'An export price for bitumen is meaningful only when the commercial basis is clear. Buyers should distinguish an ex-works or ex-terminal indication from a delivered price that includes inland movement, port handling, packaging, inspection, ocean freight, insurance and destination charges. The reference market, quotation currency, validity period, quantity tolerance and payment conditions should be stated. Because bitumen is temperature-sensitive and may require specialized handling, logistics assumptions can change the economics materially.',
@@ -71,7 +71,7 @@ export const requestedExportProducts: Product[] = [
       { heading: '10. Frequently overlooked points before contract signature', paragraphs: [
         'Before signing, confirm that the product name on the quotation, contract, invoice, certificate of analysis, safety data sheet and customs declaration is consistent. Define the governing specification, sampling point, inspection company, acceptable tolerances, payment milestones and documentary requirements. If the buyer’s project has a strict approval process, obtain written acceptance of the proposed grade and test methods before dispatch.',
         'The parties should also agree how a quality claim is initiated, how retained samples are tested, which laboratory result prevails and what remedies are available. State whether partial shipments or transshipment are permitted, how changes to vessel or loading dates are communicated, and which law and dispute-resolution mechanism govern the contract. These provisions make the transaction more predictable and reduce avoidable disputes.'
-      ]}
+      ]},
 
       { heading: '11. Inspection, claims and performance after delivery', paragraphs: [
         'A sound inspection plan starts by identifying the precise point at which the cargo must comply: production, storage, loading, carriage or discharge. The contract should specify the inspection scope, sampling frequency, test methods and acceptable tolerances. For packaged cargo, inspection may include drum condition, markings, net weight, pallet integrity and visible contamination. For bulk cargo, it may include tank condition, temperature records, quantity measurement and representative sampling. The inspection certificate should identify the lot or cargo to which it applies.',
@@ -82,7 +82,7 @@ export const requestedExportProducts: Product[] = [
         'For recurring purchases, buyers should move from one-off quotation comparisons to a documented supplier performance review. Useful measures include on-time delivery, conformity rate, document accuracy, responsiveness, packaging condition and consistency between batches. Review these indicators periodically and agree corrective actions where performance falls short.',
         'Forecasts should distinguish firm purchase commitments from non-binding estimates. Share expected monthly demand, preferred loading windows and any seasonal constraints early enough for the supplier and logistics providers to plan. At the same time, avoid relying on unverified capacity claims; request current evidence for production allocation, stock and loading arrangements before committing to a shipment schedule.',
         'A long-term framework agreement can define specifications, order procedures, pricing mechanisms, inspection rules and dispute resolution while leaving each shipment subject to a confirmed purchase order. This approach supports consistency without removing the need to verify the actual product, legal permissions and logistics for every transaction.'
-      ]}
+      ]},
 
       { heading: '13. Port selection and shipment readiness', paragraphs: [
         'Port selection should be based on the actual loading capability for the product and packaging, the availability of suitable storage, vessel or container schedules, draft and berth restrictions, and the destination route. Buyers should ask for the named loading point and confirm that the seller has permission and practical access to load there. A port name in a preliminary offer is not proof that a shipment slot or terminal allocation is available.',
@@ -141,7 +141,7 @@ export const requestedExportProducts: Product[] = [
       { heading: '7. Building a complete diesel RFQ', paragraphs: [
         'A useful inquiry identifies the exact fuel standard, sulfur limit, required quantity, destination country and port, delivery window, preferred Incoterm, packaging or bulk requirement and whether a trial cargo is acceptable. Include the full technical specification and the intended end use. State whether the buyer needs a recurring supply program or a single shipment and identify any local licensing or registration prerequisites already known.',
         'The seller’s response should identify the actual producer or lawful supplier, country of origin, loading location, available batch documentation, inspection arrangements, proposed delivery terms and offer validity. Buyers should compare like-for-like quotations and independently verify the supplier, product and route. Mr Exporter can use the RFQ details to clarify the requirement, but no stock, export authorization, certificate or delivery date should be assumed until verified.'
-      ]}
+      ]},
 
       { heading: '8. Understanding diesel pricing and landed economics', paragraphs: [
         'A diesel quotation should identify the pricing reference, assessment date, differential or premium, currency, quantity tolerance, delivery basis and validity period. The buyer should establish whether the offer is a fixed price, formula-linked price or indicative market level. Petroleum prices can move quickly, so a quotation without a clear pricing mechanism may not provide a reliable basis for budgeting or approval.',
@@ -162,7 +162,7 @@ export const requestedExportProducts: Product[] = [
         'A proposed petroleum transaction should be reviewed before commercial commitments are made. Parties should identify the actual seller and buyer, beneficial owners, product origin, loading and discharge locations, vessel interests, banks, insurers, brokers and other service providers. Screening must reflect the laws applicable to each participant and the transaction, not merely the rules of the destination market.',
         'Do not misstate origin, conceal ownership, manipulate shipping documents, use opaque intermediaries or route cargo to evade restrictions. If a bank, insurer, carrier or port cannot lawfully support the transaction, the parties should stop and obtain qualified advice. This page is general trade information, not legal advice or a representation that any particular Iranian-origin fuel transaction is permitted.',
         'Only after legal and compliance review should the parties settle the technical specification, contract, payment structure and logistics plan. Keep records of screening, approvals, licenses where applicable and the final documentary set. A transparent decision not to proceed is preferable to a transaction that creates legal, financial or safety exposure.'
-      ]}
+      ]},
 
       { heading: '11. Contract structure, measurement and claims', paragraphs: [
         'A fuel sale contract should define the product by a complete specification and identify the edition of the governing standard. It should also state the nominated quantity, tolerance, measurement basis, reference temperature, loading and discharge procedures, title and risk transfer points, payment milestones and required documents. Avoid relying on informal product names where the parties need a precise technical and customs description.',
@@ -173,7 +173,7 @@ export const requestedExportProducts: Product[] = [
         'Fuel buyers should maintain an approved-supplier process that covers legal identity, beneficial ownership, financial standing, product quality systems, terminal arrangements and relevant trade-control screening. Supplier approval should be refreshed when ownership, origin, banking arrangements, vessel interests or the applicable regulatory environment changes.',
         'For operational continuity, maintain a documented plan for alternative supply, inventory coverage, quality monitoring and emergency response. A procurement team should understand the lead time for testing, nomination, vessel scheduling and customs clearance, rather than treating delivery as a simple dispatch event. Contingency planning should never involve concealing the true origin or parties to a transaction.',
         'Any contemplated Iranian-origin petroleum transaction requires independent, transaction-specific legal review. The fact that a product can be technically specified or physically transported does not establish that the sale, payment, insurance, carriage or import is lawful. If required authorizations or compliant service providers are unavailable, the transaction must not proceed.'
-      ]}
+      ]},
 
       { heading: '13. Destination-market acceptance and end-user requirements', paragraphs: [
         'Before negotiating a cargo, the importer should verify that the product can be legally imported and sold for the intended use in the destination market. Some jurisdictions distinguish road diesel from industrial gas oil, heating fuel or marine distillates and apply different tax, registration, labeling or quality rules. A product that is technically suitable for one engine or industrial process may not meet the legal specification for another use.',
@@ -232,7 +232,7 @@ export const requestedExportProducts: Product[] = [
       { heading: '7. How importers should qualify a bread supplier', paragraphs: [
         'Evaluate the bakery’s production capacity, consistency, export experience, food safety system, laboratory access, packaging line, traceability and ability to meet the target shelf life. Request samples from normal production rather than specially prepared demonstration batches. Review ingredient declarations, product specifications, test reports, facility information and certificates. A site audit or independent assessment may be appropriate for larger or recurring programs.',
         'A complete RFQ should state bread type, recipe restrictions, unit weight, dimensions, pack size, cases per pallet, order volume, destination, required remaining shelf life, target shipment window, labeling language and Incoterm. Include the expected annual volume if the project may become a recurring contract. Mr Exporter can use these details to clarify the sourcing requirement; actual supplier capability and export readiness must be confirmed before commitment.'
-      ]}
+      ]},
 
       { heading: '8. Product formats, shelf life and packaging validation', paragraphs: [
         'Bread is not a single export product. Flatbreads, crispbreads, rusks, packaged loaves, specialty breads and partially baked products differ in moisture, texture, formulation and shelf-life behavior. Buyers should specify the exact style, dimensions, weight per unit, thickness, color, texture and intended use. A product designed for immediate consumption may not perform well after a long sea journey or extended warehouse storage.',
@@ -253,7 +253,7 @@ export const requestedExportProducts: Product[] = [
         'A bread export inquiry should identify the product type, recipe or ingredient declaration, unit weight, pack format, case configuration, monthly volume, target shelf life, destination market, required certificates and preferred Incoterm. State whether the buyer needs private label, neutral packaging or an established brand. Include forecast demand and order frequency if the objective is a continuing supply program.',
         'Logistics planning should consider production lead time, cooling and packing time, container loading, transit duration, temperature exposure and destination warehousing. The parties should agree how product condition is assessed on arrival and how short-dated, damaged or non-conforming goods are handled. For a first order, a trial shipment can help validate consumer acceptance, shelf life and distribution performance before scaling.',
         'HS 190590 is a possible reference for certain other bread and bakery products, but it is not a universal code for every bread item. Product composition, whether the item is crisp or sweet, fillings, ingredients and national tariff rules can affect classification. The importer should obtain a product-specific classification before finalizing customs documents.'
-      ]}
+      ]},
 
       { heading: '11. Production consistency and factory capability assessment', paragraphs: [
         'A buyer evaluating a bread producer should look beyond a sample and assess whether the facility can reproduce the approved product at commercial scale. Relevant questions include production capacity, ingredient sourcing, batch records, sanitation controls, allergen management, packaging-line capability, metal detection or other foreign-body controls, and the procedure for releasing finished goods. The scope of any factory audit should reflect the product risk and the destination market.',
@@ -264,7 +264,7 @@ export const requestedExportProducts: Product[] = [
         'The route to market affects the ideal product format. A distributor serving ethnic grocery stores may value traditional recipes and familiar pack sizes, while a food-service buyer may prioritize consistent portioning and predictable preparation. Industrial customers may require bulk cases, frozen or partially baked formats, or a defined performance in downstream recipes. Product development should begin with the buyer’s channel and consumer expectations.',
         'Plan a launch around a realistic shelf-life window, stock rotation, promotional demand and replenishment lead times. Collect feedback on taste, texture, pack opening, portion size and price positioning, and feed that information into the next specification review. If a recipe or package changes, update the technical file and ensure the label remains accurate.',
         'For international programs, coordinate the producer, exporter, importer, customs broker, freight forwarder and local distributor. Confirm who is responsible for label approval, product registration if applicable, import notifications, destination warehousing and market withdrawals. Clear responsibilities reduce the chance that a technically sound product is delayed because a commercial or regulatory step was overlooked.'
-      ]}
+      ]},
 
       { heading: '13. Customs classification and import readiness', paragraphs: [
         'Bread and bakery products can be classified differently depending on their ingredients, composition, preparation, preservation and whether they are crisp, sweet, filled or otherwise prepared. HS 190590 is a possible reference for certain other bread and bakery products, but it should not be applied automatically to every loaf, flatbread, rusk or specialty product. The importer should provide a full ingredient list, product description, processing method and product photographs to a customs specialist.',
@@ -323,7 +323,7 @@ export const requestedExportProducts: Product[] = [
       { heading: '7. Supplier qualification and RFQ checklist', paragraphs: [
         'Evaluate the supplier’s ability to provide consistent chemical quality, batch traceability, stable packaging and the required volume on the requested schedule. Ask for a recent COA, TDS, SDS, production origin, photographs of standard packaging and references or evidence appropriate to the size of the transaction. If a certification is claimed, verify the certificate holder, site, scope, issuer and validity. Do not assume a certification applies to every plant or product.',
         'A complete RFQ should state anhydrous or hydrated form, required assay, impurity limits, particle size, quantity, packaging, destination port, shipment window, Incoterm and any inspection requirement. State the intended application so that the proposed grade can be checked against the process. Mr Exporter can use this information to clarify the buyer’s specification and assess the inquiry; supply and shipment commitments require independent confirmation.'
-      ]}
+      ]},
 
       { heading: '8. Choosing the correct grade for the production process', paragraphs: [
         'The correct sodium sulfate grade is determined by the buyer’s process, not by a broad label such as industrial quality. A glass producer may emphasize iron content, insoluble matter and consistency because impurities can affect the finished glass. A detergent manufacturer may focus on assay, moisture, particle size, flowability and compatibility with the formulation. Textile processors may require predictable dissolution and controlled impurity levels.',
@@ -344,7 +344,7 @@ export const requestedExportProducts: Product[] = [
         'A comparable offer should identify chemical form, assay, impurity limits, particle size, packaging, net weight, origin, loading point, destination, Incoterm, shipment window and quotation validity. The delivered cost may include bag liners, pallets, container stuffing, moisture protection, inspection, freight, insurance, customs duty and inland transport. Buyers should compare the cost per usable tonne, taking account of moisture and out-of-specification risk.',
         'The contract should define the specification hierarchy, sampling plan, laboratory method, tolerance, inspection rights, claim period and remedies. State whether partial shipments are permitted, how shortages are measured and which documents must accompany each batch. For recurring supply, include a change-notification process for production site, raw material source, process or specification.',
         'HS 283311 generally identifies disodium sulfate at the six-digit level, but the precise chemical form and destination tariff extension must be confirmed. The purchase specification, SDS, invoice and customs declaration should use consistent chemical naming and product descriptions.'
-      ]}
+      ]},
 
       { heading: '11. Laboratory methods, sampling and acceptance testing', paragraphs: [
         'A laboratory result is useful only when the sample represents the material delivered and the method is appropriate for the parameter. Buyers should agree the sampling procedure for bags, bulk bags or bulk cargo, including the number of increments, compositing method, sample preparation and sealed retention portions. The contract should identify whether the supplier’s laboratory, an independent inspector or a mutually selected laboratory issues the controlling certificate.',
@@ -355,7 +355,7 @@ export const requestedExportProducts: Product[] = [
         'Industrial buyers should plan sodium sulfate procurement around consumption rate, safety stock, warehouse capacity, lead time and the consequences of a delayed shipment. Bagged product requires sufficient covered storage and safe handling capacity; bulk material requires compatible silos, conveying systems and dust controls. Packaging choice should match the receiving site, not only the supplier’s preferred loading method.',
         'For recurring orders, agree a forecast process and define how far ahead firm nominations must be made. Ask the supplier to notify the buyer before any change in production site, process, grade, packaging or raw-material source that could affect quality. Periodic review of COAs can identify drift in assay, moisture or impurity levels before it creates a production problem.',
         'A supplier scorecard can track conformity, on-time delivery, document accuracy, packaging condition and response to corrective actions. It should support continuous improvement rather than replace shipment-by-shipment verification. Each order still needs a current specification, batch evidence, correct customs classification and transport documents.'
-      ]}
+      ]},
 
       { heading: '13. Product identity and customs documentation consistency', paragraphs: [
         'Chemical products should be described consistently across the technical data sheet, safety data sheet, certificate of analysis, invoice, packing list and customs declaration. For sodium sulfate, the buyer should confirm whether the material is anhydrous or hydrated, its chemical identity, assay, moisture and any additives or impurities relevant to classification. A trade name alone may not provide enough information for customs or regulatory review.',
@@ -418,7 +418,7 @@ export const requestedExportProducts: Product[] = [
       { heading: '8. Supplier verification and inquiry process', paragraphs: [
         'Before committing to a large order, verify the supplier’s legal identity, production or packing location, traceability system, export experience and ability to provide destination-compliant documents. Request evidence for any claimed certification and confirm that it covers the actual facility and product. For a first transaction, a pre-shipment inspection and sealed reference sample can reduce uncertainty. The contract should define quality tolerances, inspection timing, claims deadlines and remedies.',
         'Mr Exporter uses the buyer’s specification to clarify the product and sourcing requirement. A product inquiry is not a guarantee that a particular variety, volume, certificate or shipping schedule is currently available. All such details should be checked against the actual supplier, season, batch and destination requirements before a purchase contract is signed.'
-      ]}
+      ]},
 
       { heading: '9. Seasonal sourcing, crop variability and supplier programs', paragraphs: [
         'Dried fruit supply is influenced by harvest timing, growing conditions, drying capacity, grading yield and storage practices. A supplier may offer different varieties or grades at different points in the season, and the same variety can vary in size, color, moisture and texture between crop years. Buyers planning annual programs should discuss forecast volumes, crop-year identification, sample approval and the process for managing seasonal variation.',
@@ -444,7 +444,7 @@ export const requestedExportProducts: Product[] = [
         'Before requesting a firm offer, identify each fruit separately and provide variety, form, grade, treatment status, moisture target, size, defect limits, packaging, quantity and destination. Attach the importer’s specification, required test list and labeling brief. State the target shipment window, Incoterm, minimum remaining shelf life and whether inspection or pre-shipment sampling is mandatory.',
         'Ask the supplier to confirm the production or packing location, crop year, available quantity, lead time, documents and validity of the offer. Verify food-safety certificates and test reports independently where appropriate. For a first transaction, approve a sample and consider a smaller trial order to validate quality, documentation, customs clearance and shelf-life performance.',
         'HS classification must be determined fruit by fruit. Raisins, dates and figs generally fall outside heading 0813, while several other dried fruits use different subheadings within 0813. Added ingredients or further preparation can change the classification. The importer should confirm the final national tariff line before shipment.'
-      ]}
+      ]},
 
       { heading: '13. Traceability, recalls and non-conforming product control', paragraphs: [
         'Food importers should be able to trace a finished carton or pallet to its packing lot and, where the supplier system allows, to the raw material intake and relevant processing records. Lot codes should be legible, durable and linked to certificates, test results and shipment documents. The importer and supplier should know how to contact each other quickly if a food-safety concern or regulatory alert arises.',
@@ -455,7 +455,7 @@ export const requestedExportProducts: Product[] = [
         'Dried fruit is relatively lightweight compared with many bulk commodities, but packaging volume, moisture protection and product value make freight planning important. Confirm carton dimensions, pallet pattern, container payload, loading method and any restrictions on mixed products. Avoid loading fruit with strong-smelling cargo or materials that could contaminate food packaging.',
         'The landed-cost calculation should include product price, sorting and packing, export handling, inspection, freight, insurance, customs duty, taxes, broker fees, port charges, warehousing and domestic delivery. For products with a limited shelf-life window, include the cost of transit time and potential delays. A cheaper product can become more expensive if it arrives with insufficient remaining shelf life or requires additional testing.',
         'Agree temperature and humidity precautions where the product and route require them, and document who monitors container conditions. The importer should check the condition of seals, cartons and pallets at receipt and record any damage immediately. Clear evidence at delivery makes it easier to resolve freight or quality claims.'
-      ]}
+      ]},
 
       { heading: '15. Destination market, admissibility and tariff preparation', paragraphs: [
         'Before placing an order, confirm that the specific fruit and country of origin are admissible under the destination market’s plant-health and food-safety rules. Some destinations apply commodity-specific conditions, treatment requirements, inspection procedures or approved-facility rules. The importer should check current official requirements for the exact fruit species and processing method rather than assuming that dried products are exempt from all controls.',
