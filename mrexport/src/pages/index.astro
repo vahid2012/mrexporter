@@ -5,304 +5,350 @@ import WhatsAppCTA from '../components/WhatsAppCTA.astro';
 import { categories } from '../data/categories';
 import { allProducts } from '../data/products-index';
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Mr Exporter — Iran Export Hub',
-  description: 'Your trusted Iran export partner connecting international buyers with quality Iranian products across petrochemicals, metals, industrial goods, food and handicrafts.',
-  url: 'https://mrexporter.ir',
-};
+const featuredSlugs = [
+  'bitumen-export-from-iran',
+  'diesel-fuel-export-from-iran',
+  'sodium-sulfate-export-from-iran',
+  'bread-export-from-iran',
+  'dried-fruit-export-from-iran',
+];
+const featuredProducts = featuredSlugs.map((slug) => allProducts.find((product) => product.slug === slug)).filter(Boolean);
+const remainingFeatured = allProducts.filter((product) => !featuredSlugs.includes(product.slug)).slice(0, 3);
+const showcaseProducts = [...featuredProducts, ...remainingFeatured];
+const categoryCounts = categories.map((category) => ({
+  ...category,
+  count: allProducts.filter((product) => product.categorySlug === category.slug).length,
+}));
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Mr Exporter',
+    url: 'https://mrexporter.ir',
+    logo: 'https://mrexporter.ir/logo.svg',
+    description: 'Iran-focused export sourcing and trade coordination across energy, petrochemicals, metals, industrial products, food and handicrafts.',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+98-914-340-3431',
+      contactType: 'sales',
+      contactOption: 'https://schema.org/WhatsApp',
+      availableLanguage: ['English', 'Persian'],
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Mr Exporter',
+    url: 'https://mrexporter.ir',
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How can international buyers request an export quotation?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Send a product inquiry with the required specification, quantity, destination country and preferred Incoterms. Product availability, supplier details, logistics and compliance are reviewed before a formal offer is issued.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Are HS codes and export requirements the same in every country?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. HS classification and import requirements depend on the exact product composition, processing, intended use and destination-country tariff schedule. Buyers should confirm the final classification with a customs broker or competent authority.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can every product be shipped to every destination?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. Trade restrictions, sanctions, licensing, product standards, customs rules and transport availability vary by product, parties and destination. Every transaction is subject to screening and applicable law.',
+        },
+      },
+    ],
+  },
+];
 ---
 
 <Layout
-  title="Mr Exporter — Iran Export Hub | Petrochemicals, Metals, Food, Handicrafts"
-  description="Source quality Iranian export products: petrochemicals, metals & minerals, industrial goods, shelf-stable foods and Persian handicrafts. 33 products with verified HS codes. WhatsApp inquiry."
+  title="Iran Export Sourcing & Supplier Coordination | Mr Exporter"
+  description="Explore Iranian export products across energy, petrochemicals, metals, minerals, industrial supplies and food. Review product details, HS code guidance and request a tailored export quotation."
   canonicalPath="/"
+  keywords={['Iran export', 'Iranian products exporter', 'export sourcing Iran', 'Iran supplier', 'bulk commodities', 'international trade', 'export quotation']}
   structuredData={structuredData}
 >
   <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-inner">
-      <h1>Mr<span class="accent">Exporter</span></h1>
-      <p class="hero-subtitle">Iran Export Hub</p>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> IRAN EXPORT SOURCING & TRADE COORDINATION</div>
+      <h1>Source with confidence.<br /><span>Trade beyond borders.</span></h1>
       <p class="hero-desc">
-        Your trusted partner for sourcing quality Iranian export products. We connect international buyers
-        with verified suppliers across five major categories — from petrochemicals and metals to food and
-        Persian handicrafts. Browse {allProducts.length} products with detailed specifications and HS codes.
+        Your connection to Iranian-origin commodities, industrial materials and specialty products.
+        Explore our export catalogue, review product and HS-code guidance, and start a focused inquiry
+        with the information international suppliers need.
       </p>
       <div class="hero-actions">
-        <a href="/products" class="btn-primary">Browse All Products</a>
-        <WhatsAppCTA />
+        <a href="/products" class="btn-primary">Explore product portfolio <span aria-hidden="true">↗</span></a>
+        <a href="#how-it-works" class="btn-outline">How sourcing works</a>
       </div>
+      <div class="hero-proof">
+        <span><strong>{allProducts.length}</strong> catalogue products</span>
+        <i></i>
+        <span><strong>{categories.length}</strong> sourcing categories</span>
+        <i></i>
+        <span>International buyer enquiries</span>
+      </div>
+    </div>
+    <div class="hero-side" aria-label="Export product highlights">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="orbit-core"><span>ME</span><small>GLOBAL<br />TRADE</small></div>
+      <div class="orbit-tag tag-energy"><b>01</b> Energy</div>
+      <div class="orbit-tag tag-minerals"><b>02</b> Minerals</div>
+      <div class="orbit-tag tag-food"><b>03</b> Food</div>
+      <div class="orbit-tag tag-industry"><b>04</b> Industry</div>
     </div>
   </section>
 
-  <section class="categories-section">
-    <div class="section-inner">
-      <h2 class="section-heading">Export Categories</h2>
-      <div class="categories-grid">
-        {categories.map((cat) => {
-          const count = allProducts.filter((p) => p.categorySlug === cat.slug).length;
-          return (
-            <a href={`/categories/${cat.slug}`} class="category-card">
-              <div class="cat-icon" data-icon={cat.imageIcon}>
-                <span>{cat.name.charAt(0)}</span>
-              </div>
-              <h3>{cat.name}</h3>
-              <p>{cat.shortDescription}</p>
-              <span class="cat-count">{count} products</span>
-            </a>
-          );
-        })}
-      </div>
+  <section class="search-strip" aria-label="Find an export product">
+    <div class="search-copy">
+      <span class="mini-label">PRODUCT FINDER</span>
+      <h2>What are you looking to source?</h2>
+      <p>Search by product name, category or HS code.</p>
+    </div>
+    <div class="search-control">
+      <label class="sr-only" for="product-search">Search export products</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="product-search" type="search" placeholder="e.g. bitumen, dried fruit, 271320…" autocomplete="off" />
+      <a href="/products" class="search-submit">Browse catalogue <span aria-hidden="true">→</span></a>
+      <div id="search-results" class="search-results" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="trust-bar" aria-label="Our sourcing approach">
+    <div><span class="trust-icon">⌖</span><span><b>Product-led sourcing</b><small>Clear product scope</small></span></div>
+    <div><span class="trust-icon">≋</span><span><b>Trade documentation</b><small>Export process guidance</small></span></div>
+    <div><span class="trust-icon">◇</span><span><b>Buyer-focused enquiries</b><small>Specifications before offers</small></span></div>
+    <div><span class="trust-icon">◎</span><span><b>Compliance awareness</b><small>Destination-led checks</small></span></div>
+  </section>
+
+  <section class="categories-section section-shell" id="categories">
+    <div class="section-top">
+      <div><span class="mini-label">OUR PRODUCT UNIVERSE</span><h2>Explore export categories</h2></div>
+      <a href="/categories/energy-petroleum" class="text-link">Explore categories <span>↗</span></a>
+    </div>
+    <p class="section-intro">A structured portfolio for importers, distributors, manufacturers and project buyers. Choose a sector to explore relevant products and sourcing information.</p>
+    <div class="category-grid">
+      {categoryCounts.map((cat, index) => (
+        <a href={`/categories/${cat.slug}`} class="category-tile">
+          <div class="tile-top"><span class="tile-number">0{index + 1}</span><span class="tile-arrow">↗</span></div>
+          <div class="tile-symbol" aria-hidden="true">{['⌁', '⚗', '◈', '▦', '▤', '❋', '✳'][index] ?? '◇'}</div>
+          <h3>{cat.name}</h3>
+          <p>{cat.shortDescription}</p>
+          <span class="tile-count">{cat.count} {cat.count === 1 ? 'product' : 'products'} <span>→</span></span>
+        </a>
+      ))}
     </div>
   </section>
 
   <section class="featured-section">
-    <div class="section-inner">
-      <h2 class="section-heading">Featured Products</h2>
+    <div class="section-shell">
+      <div class="section-top">
+        <div><span class="mini-label">BUYER SHORTLIST</span><h2>Products in focus</h2></div>
+        <a href="/products" class="text-link">View full catalogue <span>↗</span></a>
+      </div>
+      <p class="section-intro">Start with our featured sourcing pages. Each product profile explains typical specifications, classification considerations, documentation and the questions to settle before a quotation.</p>
       <div class="product-grid">
-        {allProducts.slice(0, 8).map((product) => (
-          <ProductCard product={product} />
-        ))}
-      </div>
-      <div class="view-all-wrap">
-        <a href="/products" class="btn-secondary">View All {allProducts.length} Products →</a>
+        {showcaseProducts.map((product) => product && <ProductCard product={product} />)}
       </div>
     </div>
   </section>
 
-  <section class="about-section">
-    <div class="section-inner">
-      <h2 class="section-heading">Why Source from Iran?</h2>
-      <div class="features-grid">
-        <div class="feature">
-          <h3>Rich Natural Resources</h3>
-          <p>Iran is a major producer of petrochemicals, metals, minerals and agricultural products with abundant natural resources and established production infrastructure.</p>
-        </div>
-        <div class="feature">
-          <h3>Competitive Pricing</h3>
-          <p>Direct sourcing from Iranian producers offers competitive pricing for international buyers, with flexible order quantities from container loads to bulk shipments.</p>
-        </div>
-        <div class="feature">
-          <h3>Quality Standards</h3>
-          <p>Iranian export products meet international quality standards with proper documentation, certifications and compliance with destination market requirements.</p>
-        </div>
-        <div class="feature">
-          <h3>Cultural Heritage</h3>
-          <p>Persian handicrafts represent centuries of artistic tradition — carpets, copper, khatam, minakari and pottery crafted by skilled artisans using traditional techniques.</p>
-        </div>
+  <section class="process-section section-shell" id="how-it-works">
+    <div class="section-top">
+      <div><span class="mini-label">A CLEARER WAY TO SOURCE</span><h2>From product brief to trade enquiry</h2></div>
+    </div>
+    <div class="process-grid">
+      <article class="process-card"><span class="process-no">01</span><div class="process-mark">⌕</div><h3>Define your requirement</h3><p>Select a product and share grade, specification, quantity, packaging and destination market.</p></article>
+      <article class="process-card"><span class="process-no">02</span><div class="process-mark">⌘</div><h3>Review sourcing feasibility</h3><p>Supplier availability, product conformity, trade restrictions and logistics are assessed for the proposed transaction.</p></article>
+      <article class="process-card"><span class="process-no">03</span><div class="process-mark">⇄</div><h3>Align commercial terms</h3><p>Discuss documentation, inspection, shipment planning, payment conditions and applicable Incoterms.</p></article>
+      <article class="process-card"><span class="process-no">04</span><div class="process-mark">↗</div><h3>Proceed with due diligence</h3><p>Move forward only after counterparties, end use, destination and all legal requirements are appropriately cleared.</p></article>
+    </div>
+  </section>
+
+  <section class="insight-section">
+    <div class="section-shell insight-grid">
+      <div class="insight-copy"><span class="mini-label">BUILT FOR INTERNATIONAL BUYERS</span><h2>Better enquiries start with better information.</h2><p>International trade depends on precise product definitions. Our catalogue is designed to help buyers compare product families, understand common trade terminology and prepare a useful request for quotation.</p><a href="/products" class="text-link">Prepare your product shortlist <span>↗</span></a></div>
+      <div class="insight-list">
+        <div><b>01</b><span><strong>Technical specification</strong><small>Grade, composition, dimensions, quality parameters and intended application.</small></span></div>
+        <div><b>02</b><span><strong>Classification awareness</strong><small>Indicative HS headings with notes where classification depends on the exact product.</small></span></div>
+        <div><b>03</b><span><strong>Shipment planning</strong><small>Quantity, packaging, destination port, delivery basis and required timeline.</small></span></div>
+        <div><b>04</b><span><strong>Responsible trade checks</strong><small>Screening, permits, import rules and route feasibility before commitment.</small></span></div>
       </div>
     </div>
   </section>
 
-  <section class="cta-section">
-    <div class="cta-inner">
-      <h2>Ready to Source from Iran?</h2>
-      <p>Send us a WhatsApp inquiry and we'll connect you with the right suppliers for your needs.</p>
-      <WhatsAppCTA />
+  <section class="faq-section section-shell">
+    <div class="section-top"><div><span class="mini-label">BUYER QUESTIONS</span><h2>Frequently asked questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>How do I request an export quotation?</summary><p>Send the product name, required specification or grade, quantity, destination country, preferred delivery basis (Incoterms) and target shipment window. The more precise the brief, the more useful the initial review can be.</p></details>
+      <details><summary>Are the HS codes shown on product pages final?</summary><p>HS references are provided as guidance, not binding customs rulings. Final classification depends on product composition, processing, function and the importing country's tariff schedule. Confirm it with a qualified customs professional or the relevant authority.</p></details>
+      <details><summary>Can all listed products be exported to every country?</summary><p>No. Product eligibility and shipment feasibility depend on current sanctions, export controls, licensing, end-user screening, import rules, transport routes and other applicable requirements. Every proposed transaction requires case-specific compliance review.</p></details>
+      <details><summary>What should an importer include in the first enquiry?</summary><p>Include technical requirements, quantity, packaging, destination, required certificates or inspection, preferred Incoterms and payment expectations. Avoid sending confidential banking or identity documents through an unsecured first-contact channel.</p></details>
     </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="cta-pattern" aria-hidden="true"></div>
+    <div class="cta-content"><span class="mini-label">LET'S DISCUSS YOUR REQUIREMENT</span><h2>Have a product in mind?</h2><p>Send a clear buyer brief. We can review the product scope, information needed and whether the proposed trade can be considered.</p><div class="cta-actions"><WhatsAppCTA /><a href="/products" class="btn-outline">Explore all products</a></div><small>All enquiries are subject to supplier availability, due diligence and applicable trade regulations.</small></div>
   </section>
 </Layout>
 
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>('#product-search');
+  const resultsPanel = document.querySelector<HTMLDivElement>('#search-results');
+  const productCards = Array.from(document.querySelectorAll<HTMLElement>('.product-grid .product-card'));
+
+  if (searchInput && resultsPanel) {
+    const searchableProducts = productCards.map((card) => ({
+      card,
+      text: card.textContent?.toLowerCase() ?? '',
+      href: (card as HTMLAnchorElement).href,
+    }));
+    const catalogue = [
+      ...searchableProducts,
+      ...Array.from(document.querySelectorAll<HTMLAnchorElement>('.category-tile')).map((tile) => ({
+        card: tile,
+        text: tile.textContent?.toLowerCase() ?? '',
+        href: tile.href,
+      })),
+    ];
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLowerCase();
+      resultsPanel.replaceChildren();
+      if (!query) {
+        resultsPanel.hidden = true;
+        return;
+      }
+      const matches = catalogue.filter((item) => item.text.includes(query)).slice(0, 7);
+      if (matches.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'search-empty';
+        empty.textContent = 'No exact match found. Browse the full catalogue or send us your product requirement.';
+        resultsPanel.append(empty);
+      } else {
+        matches.forEach((item) => {
+          const link = document.createElement('a');
+          link.href = item.href;
+          link.className = 'search-result';
+          const title = document.createElement('span');
+          title.textContent = item.card.querySelector('h3')?.textContent?.trim() ?? 'Explore category';
+          const arrow = document.createElement('span');
+          arrow.textContent = '↗';
+          link.append(title, arrow);
+          resultsPanel?.append(link);
+        });
+      }
+      resultsPanel.hidden = false;
+    });
+    document.addEventListener('click', (event) => {
+      if (!resultsPanel?.contains(event.target as Node) && event.target !== searchInput) resultsPanel.hidden = true;
+    });
+    searchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') resultsPanel.hidden = true;
+    });
+  }
+</script>
+
 <style>
-.hero {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0c4a6e 100%);
-  padding: 4rem 1.5rem;
-  text-align: center;
-}
-.hero-inner {
-  max-width: 800px;
-  margin: 0 auto;
-}
-.hero h1 {
-  font-size: 3.5rem;
-  font-weight: 900;
-  color: #f8fafc;
-  margin: 0;
-  letter-spacing: -0.03em;
-}
-.accent { color: #0ea5e9; }
-.hero-subtitle {
-  font-size: 1.25rem;
-  color: #94a3b8;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  margin: 0.25rem 0 1.5rem;
-}
-.hero-desc {
-  font-size: 1.1rem;
-  color: #cbd5e1;
-  line-height: 1.7;
-  margin-bottom: 2rem;
-}
-.hero-actions {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: center;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-.btn-primary {
-  display: inline-block;
-  background: #0ea5e9;
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 1rem;
-  padding: 0.75rem 1.75rem;
-  border-radius: 0.5rem;
-  transition: all 0.2s;
-}
-.btn-primary:hover {
-  background: #0284c7;
-  transform: translateY(-2px);
-}
-.section-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-.section-heading {
-  font-size: 2rem;
-  font-weight: 800;
-  text-align: center;
-  margin-bottom: 2rem;
-}
-.categories-section {
-  padding: 4rem 0;
-}
-.categories-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1.5rem;
-}
-.category-card {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.75rem;
-  padding: 1.5rem;
-  text-decoration: none;
-  transition: all 0.25s;
-  display: flex;
-  flex-direction: column;
-}
-.category-card:hover {
-  border-color: #0ea5e9;
-  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
-  transform: translateY(-4px);
-}
-.cat-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 0.75rem;
-  background: linear-gradient(135deg, #0ea5e9, #0284c7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1rem;
-}
-.cat-icon span {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #fff;
-  text-transform: uppercase;
-}
-.category-card h3 {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-.category-card p {
-  font-size: 0.85rem;
-  color: #64748b;
-  line-height: 1.5;
-  flex: 1;
-  margin-bottom: 0.75rem;
-}
-.cat-count {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #0ea5e9;
-}
-.featured-section {
-  padding: 4rem 0;
-  background: #f8fafc;
-}
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1.25rem;
-}
-.view-all-wrap {
-  text-align: center;
-  margin-top: 2rem;
-}
-.btn-secondary {
-  display: inline-block;
-  background: #fff;
-  color: #0ea5e9;
-  border: 2px solid #0ea5e9;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 1rem;
-  padding: 0.6rem 1.5rem;
-  border-radius: 0.5rem;
-  transition: all 0.2s;
-}
-.btn-secondary:hover {
-  background: #0ea5e9;
-  color: #fff;
-}
-.about-section {
-  padding: 4rem 0;
-}
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1.5rem;
-}
-.feature {
-  padding: 1.5rem;
-  background: #fff;
-  border-radius: 0.75rem;
-  border: 1px solid #e2e8f0;
-}
-.feature h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: #0f172a;
-}
-.feature p {
-  font-size: 0.9rem;
-  color: #475569;
-  line-height: 1.6;
-  margin: 0;
-}
-.cta-section {
-  background: linear-gradient(135deg, #0f172a, #1e293b);
-  padding: 4rem 1.5rem;
-  text-align: center;
-}
-.cta-inner {
-  max-width: 600px;
-  margin: 0 auto;
-}
-.cta-section h2 {
-  color: #f8fafc;
-  font-size: 1.75rem;
-  margin-bottom: 0.75rem;
-}
-.cta-section p {
-  color: #cbd5e1;
-  margin-bottom: 1.5rem;
-}
-.cta-section :global(.whatsapp-cta) {
-  align-items: center;
-}
-@media (max-width: 768px) {
-  .hero h1 { font-size: 2.25rem; }
-  .hero-actions { flex-direction: column; align-items: center; }
-  .section-heading { font-size: 1.5rem; }
-}
+:global(html){scroll-behavior:smooth}
+:global(body){background:#fff;color:#152438}
+:global(.site-footer){margin-top:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#071b2b;color:#fff;min-height:560px;padding:6.2rem max(1.5rem,calc((100vw - 1200px)/2));display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);align-items:center;gap:2rem}
+.hero:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 78% 48%,rgba(17,125,143,.32),transparent 42%),linear-gradient(115deg,#071b2b 5%,#0a2b3b 62%,#0b3c4a)}
+.hero-grid{position:absolute;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-inner{max-width:690px}
+.eyebrow,.mini-label{font-size:.68rem;letter-spacing:.16em;font-weight:800;color:#0c8992}
+.hero .eyebrow{color:#8bd5cf;display:flex;align-items:center;gap:.65rem;margin-bottom:1.5rem}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#6fd0bc;box-shadow:0 0 0 5px rgba(111,208,188,.12)}
+.hero h1{font-size:clamp(2.65rem,5.2vw,4.8rem);letter-spacing:-.055em;line-height:1.04;color:#fff;margin:0 0 1.4rem;font-weight:850}
+.hero h1 span{color:#72c9c0}
+.hero-desc{max-width:650px;color:#c2d2d8;font-size:1.05rem;line-height:1.85;margin:0 0 2rem}
+.hero-actions,.cta-actions{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
+.btn-primary,.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:1.1rem;padding:.9rem 1.25rem;border-radius:4px;font-size:.88rem;font-weight:750;text-decoration:none;transition:transform .2s,background .2s}
+.btn-primary{background:#d5a94d;color:#102638}.btn-primary:hover{background:#edc46c;transform:translateY(-2px)}
+.btn-outline{border:1px solid rgba(255,255,255,.35);color:#fff}.btn-outline:hover{background:rgba(255,255,255,.1)}
+.hero-proof{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:2.7rem;color:#a9bdc7;font-size:.76rem}
+.hero-proof strong{color:#fff;font-size:1.05rem;margin-right:.2rem}
+.hero-proof i{width:3px;height:3px;border-radius:50%;background:#78939d}
+.hero-side{position:relative;min-height:390px;display:grid;place-items:center}
+.orbit{position:absolute;border:1px solid rgba(119,205,197,.22);border-radius:50%;transform:rotate(-22deg)}
+.orbit-one{width:340px;height:340px}.orbit-two{width:260px;height:260px;border-style:dashed}
+.orbit-core{width:154px;height:154px;border-radius:50%;background:linear-gradient(145deg,#e0b85e,#9d7130);box-shadow:0 0 0 14px rgba(220,179,88,.08),0 25px 80px #020e19;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#102638;transform:rotate(-8deg)}
+.orbit-core span{font-weight:950;font-size:2.7rem;letter-spacing:-.12em}.orbit-core small{text-align:center;font-size:.55rem;letter-spacing:.22em;font-weight:900;line-height:1.3}
+.orbit-tag{position:absolute;padding:.62rem .85rem;border:1px solid rgba(180,218,217,.2);background:rgba(7,28,42,.88);backdrop-filter:blur(10px);color:#e4f0ed;font-size:.76rem;border-radius:3px;box-shadow:0 10px 30px #061622}
+.orbit-tag b{color:#7bd0c4;margin-right:.45rem;font-size:.65rem}
+.tag-energy{top:12%;left:8%}.tag-minerals{top:22%;right:0}.tag-food{bottom:19%;left:0}.tag-industry{bottom:9%;right:9%}
+.search-strip{max-width:1160px;margin:-2.2rem auto 0;position:relative;z-index:5;background:#fff;box-shadow:0 18px 55px rgba(12,34,48,.13);border:1px solid #e5ecee;padding:1.45rem 1.7rem;display:grid;grid-template-columns:.85fr 1.15fr;gap:2rem;align-items:center}
+.search-copy h2{font-size:1.25rem;margin:.35rem 0;color:#102638}.search-copy p{font-size:.82rem;color:#71818b;margin:0}
+.search-control{position:relative;display:flex;align-items:center;border:1px solid #d8e1e4;min-height:54px;padding-left:1rem}
+.search-icon{font-size:1.7rem;color:#84959d;margin-right:.5rem}
+.search-control input{border:0;outline:0;min-width:0;flex:1;font:inherit;font-size:.86rem;color:#102638}
+.search-submit{height:54px;display:flex;align-items:center;gap:.75rem;background:#0b3445;color:#fff;text-decoration:none;padding:0 1.1rem;font-size:.78rem;font-weight:700;white-space:nowrap}
+.search-submit:hover{background:#0d5961}
+.search-results{position:absolute;top:calc(100% + 5px);left:0;right:0;background:#fff;border:1px solid #dce5e7;box-shadow:0 15px 35px rgba(12,34,48,.16);z-index:20}
+.search-result{padding:.75rem 1rem;display:flex;justify-content:space-between;gap:1rem;color:#1a3544;text-decoration:none;font-size:.83rem;border-bottom:1px solid #eef2f3}
+.search-result:hover{background:#f3f8f7;color:#087d7d}.search-empty{padding:.8rem 1rem;color:#63757d;font-size:.8rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.trust-bar{max-width:1160px;margin:2.6rem auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #e8eeee;padding:0 0 2rem;gap:1rem}
+.trust-bar>div{display:flex;align-items:center;gap:.75rem}.trust-icon{width:40px;height:40px;display:grid;place-items:center;background:#eff6f4;color:#0a7f80;font-size:1.25rem;border-radius:50%}
+.trust-bar b,.trust-bar small{display:block}.trust-bar b{font-size:.78rem;color:#183444}.trust-bar small{font-size:.69rem;color:#839198;margin-top:.15rem}
+.section-shell{max-width:1160px;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem}
+.categories-section{padding-top:5.5rem;padding-bottom:5rem}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1rem}
+.section-top h2,.insight-copy h2{font-size:clamp(1.8rem,3vw,2.55rem);letter-spacing:-.04em;margin:.5rem 0 0;color:#102b3a}
+.text-link{font-size:.8rem;font-weight:800;color:#087d7d;text-decoration:none;white-space:nowrap}.text-link span{margin-left:.35rem}.text-link:hover{color:#b1832f}
+.section-intro{max-width:760px;color:#71818a;line-height:1.8;font-size:.9rem;margin:0 0 2rem}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.category-tile{position:relative;min-height:260px;padding:1.3rem;background:#f4f7f6;border:1px solid #e7eeec;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,border .2s,box-shadow .2s}
+.category-tile:hover{transform:translateY(-4px);border-color:#9bc9c2;box-shadow:0 15px 35px rgba(12,51,55,.08);background:#fff}
+.tile-top{display:flex;justify-content:space-between;color:#8a9b9c;font-size:.7rem;font-weight:800}.tile-arrow{color:#0a8582;font-size:1rem}
+.tile-symbol{font-size:2rem;color:#b38a3d;margin:1.3rem 0 .7rem}
+.category-tile h3{font-size:1.05rem;color:#143344;margin:0 0 .5rem}.category-tile p{font-size:.76rem;line-height:1.65;color:#74848a;margin:0 0 1rem;flex:1}
+.tile-count{font-size:.72rem;color:#0b7778;font-weight:800}.tile-count span{float:right}
+.featured-section{background:#f3f6f5;padding:5rem 0}
+.featured-section .section-intro{margin-bottom:2rem}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+:global(.product-card){border-radius:2px!important;border-color:#e2e9e7!important;box-shadow:none!important}
+:global(.product-card:hover){border-color:#8dbdb5!important;box-shadow:0 14px 30px rgba(13,56,56,.09)!important}
+:global(.card-icon){background:linear-gradient(135deg,#0b3545,#126d70)!important;height:112px!important}
+:global(.card-body){padding:1.1rem!important}
+:global(.card-title){font-size:.98rem!important}
+.process-section{padding-top:5.3rem;padding-bottom:5.3rem}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.process-card{position:relative;padding:1.4rem 1.2rem 1.5rem;border-top:2px solid #d9b15d;background:#f8faf9;min-height:225px}
+.process-no{font-size:.7rem;font-weight:900;color:#a5b2b1;letter-spacing:.12em}.process-mark{font-size:1.6rem;color:#0b8582;margin:1rem 0}
+.process-card h3{font-size:.98rem;color:#183545;margin:0 0 .55rem}.process-card p{font-size:.78rem;line-height:1.7;color:#74838a;margin:0}
+.insight-section{background:#0a2838;color:#fff;padding:5rem 0}
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.insight-copy .mini-label{color:#75c7bc}.insight-copy h2{color:#fff;max-width:470px}.insight-copy p{color:#b8c9cf;line-height:1.85;font-size:.9rem;max-width:510px;margin:1.3rem 0 1.6rem}
+.insight-list>div{display:flex;gap:1.2rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.insight-list>div>b{font-size:.72rem;color:#d5b05c;padding-top:.2rem}.insight-list strong,.insight-list small{display:block}.insight-list strong{font-size:.88rem;color:#f0f6f4}.insight-list small{font-size:.76rem;color:#a9bdc3;line-height:1.6;margin-top:.3rem}
+.faq-section{padding-top:5rem;padding-bottom:5rem}.faq-list{max-width:850px;margin-top:1.8rem;border-top:1px solid #e1e9e7}
+.faq-list details{border-bottom:1px solid #e1e9e7;padding:1.1rem 0}
+.faq-list summary{cursor:pointer;list-style:none;font-weight:750;color:#183747;font-size:.9rem;display:flex;justify-content:space-between;gap:1rem}
+.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:"+";font-size:1.2rem;color:#0b8582}.faq-list details[open] summary:after{content:"−"}
+.faq-list p{font-size:.83rem;color:#718189;line-height:1.8;max-width:760px;margin:.8rem 0 0}
+.final-cta{position:relative;overflow:hidden;background:#d7b15f;padding:4.5rem 1.5rem;text-align:center;color:#102d3b}
+.cta-pattern{position:absolute;inset:0;opacity:.15;background-image:radial-gradient(#183d49 1px,transparent 1px);background-size:17px 17px}
+.cta-content{position:relative;max-width:700px;margin:auto}.final-cta .mini-label{color:#34535a}.final-cta h2{font-size:2.4rem;letter-spacing:-.04em;margin:.6rem 0;color:#102d3b}.final-cta p{font-size:.9rem;line-height:1.7;color:#344f56;max-width:600px;margin:0 auto 1.5rem}
+.cta-actions{justify-content:center}.final-cta .btn-outline{border-color:#34535a;color:#163b47}.final-cta .btn-outline:hover{background:rgba(255,255,255,.2)}.final-cta small{display:block;margin-top:1.2rem;color:#53666a;font-size:.68rem}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:4.5rem;padding-bottom:5rem}.hero-side{min-height:280px}.orbit-one{width:260px;height:260px}.orbit-two{width:200px;height:200px}.orbit-core{width:125px;height:125px}.search-strip{margin:0;grid-template-columns:1fr;gap:1rem}.trust-bar{margin-left:1.5rem;margin-right:1.5rem;grid-template-columns:repeat(2,1fr)}.category-grid,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.process-grid{grid-template-columns:repeat(2,1fr)}.insight-grid{grid-template-columns:1fr;gap:2rem}}
+@media(max-width:560px){.hero{padding:3.5rem 1.2rem 4rem;min-height:auto}.hero h1{font-size:2.8rem}.hero-side{min-height:245px}.orbit-one{width:225px;height:225px}.orbit-two{width:175px;height:175px}.orbit-tag{font-size:.68rem;padding:.5rem .6rem}.tag-energy{left:0}.tag-minerals{right:0}.tag-food{left:0}.tag-industry{right:0}.search-strip{padding:1.2rem}.search-control{flex-wrap:wrap;padding-left:.7rem}.search-submit{width:100%;justify-content:center}.trust-bar{gap:1.2rem}.trust-bar>div{align-items:flex-start}.trust-bar b{font-size:.7rem}.trust-bar small{font-size:.63rem}.section-shell{padding-left:1.2rem;padding-right:1.2rem}.categories-section,.process-section,.faq-section{padding-top:3.5rem;padding-bottom:3.5rem}.section-top{align-items:flex-start;flex-direction:column}.category-grid{gap:.65rem}.category-tile{padding:.95rem;min-height:250px}.category-tile h3{font-size:.9rem}.category-tile p{font-size:.7rem}.tile-symbol{margin:.9rem 0 .5rem}.product-grid{gap:.7rem}.process-grid{gap:.7rem}.process-card{padding:1rem;min-height:240px}.process-card h3{font-size:.88rem}.process-card p{font-size:.72rem}.insight-section{padding:3.5rem 0}.final-cta{padding:3.5rem 1.2rem}.final-cta h2{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto}.category-tile,.btn-primary{transition:none}}
 </style>
