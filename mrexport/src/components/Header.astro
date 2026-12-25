@@ -28,8 +28,11 @@ const groupedCategories = categories.map((category) => ({
       <a href="/" class="nav-link">Home</a>
       <a href="/products" class="nav-link">Products</a>
       <div class="nav-group">
-        <button class="nav-link nav-trigger" type="button" aria-expanded="false" aria-haspopup="true"><span>Industries</span><span class="chevron">⌄</span></button>
-        <div class="mega-menu">
+        <div class="nav-group-head">
+          <a class="nav-link nav-industry-home" href="/products">Industries</a>
+          <button class="nav-trigger" type="button" aria-label="Expand industry categories" aria-expanded="false" aria-controls="industry-mega-menu"><span class="chevron">⌄</span></button>
+        </div>
+        <div class="mega-menu" id="industry-mega-menu">
           <div class="mega-intro">
             <span class="mega-kicker">SOURCE FROM IRAN</span>
             <h2>Explore our<br />export sectors</h2>
@@ -137,6 +140,9 @@ const groupedCategories = categories.map((category) => ({
 .chevron{font-size:1rem;color:#9aabac;transition:transform .2s}
 .nav-group.is-expanded .chevron{transform:rotate(180deg)}
 .nav-group{position:static}
+.nav-group-head{display:flex;align-items:center}
+.nav-trigger{display:flex;align-items:center;justify-content:center;width:34px;height:42px;padding:0;border:0;background:transparent;color:#29404b;cursor:pointer}
+.nav-trigger:hover{color:#087b7c}
 .mega-menu{position:absolute;top:100%;left:0;right:0;margin:0 auto;width:min(1160px,calc(100vw - 3rem));background:#fff;border-top:2px solid #d7b15f;box-shadow:0 22px 50px rgba(8,35,49,.16);padding:1.8rem;display:grid;grid-template-columns:230px 1fr;gap:2rem;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s}
 .nav-group:hover .mega-menu,.nav-group:focus-within .mega-menu,.nav-group.is-expanded .mega-menu{opacity:1;visibility:visible;transform:translateY(0)}
 .mega-intro{background:#0a2b3b;color:#fff;padding:1.3rem;align-self:stretch}
@@ -173,10 +179,14 @@ const groupedCategories = categories.map((category) => ({
   .mobile-nav-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -1.15rem 1rem;padding:1rem 1.15rem;background:#082536;color:#d9b867;font-size:.7rem;font-weight:850;letter-spacing:.16em}
   .nav-link{width:100%;min-height:52px;justify-content:space-between;padding:.85rem .15rem;font-size:.94rem;border-bottom:1px solid #edf1f0}
   .nav-group{position:static}
-  .nav-trigger{font-weight:800}
+  .nav-group-head{min-height:52px;border-bottom:1px solid #edf1f0}
+  .nav-group-head .nav-link{flex:1;min-height:52px;border:0}
+  .nav-trigger{flex:0 0 48px;width:48px;height:48px;border-left:1px solid #edf1f0}
+  .nav-trigger .chevron{font-size:1.35rem}
   .mega-menu{position:static;width:100%;margin:0;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-bottom:1px solid #e8eeec;padding:.35rem 0 1rem;grid-template-columns:1fr;gap:0;background:#f7f9f8;transition:none}
   .nav-group.is-expanded .mega-menu{display:grid}
-  .nav-group:hover .mega-menu{opacity:1;visibility:visible;transform:none}
+  .nav-group:hover .mega-menu{display:none;opacity:1;visibility:visible;transform:none}
+  .nav-group.is-expanded:hover .mega-menu{display:grid}
   .mega-intro{display:none}
   .mega-categories{display:grid;grid-template-columns:1fr;gap:0;padding:0 .75rem}
   .mega-category{padding:.65rem 0;border-bottom:1px solid #e6ecea}
