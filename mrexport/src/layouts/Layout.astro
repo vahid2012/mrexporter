@@ -7,11 +7,10 @@ interface Props {
   description: string;
   canonicalPath?: string;
   keywords?: string[];
-  structuredData?: object;
+  structuredData?: object | object[];
 }
 
 const { title, description, canonicalPath = '', keywords = [], structuredData } = Astro.props;
-
 const siteUrl = 'https://mrexporter.ir';
 const canonical = `${siteUrl}${canonicalPath}`;
 ---
@@ -22,7 +21,11 @@ const canonical = `${siteUrl}${canonicalPath}`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="foGsuwwJ2lzKPeRxSZR8q1gP4a4Wc1V9KZOZBQaLJUc" />
+    <meta name="theme-color" content="#082536" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -33,7 +36,8 @@ const canonical = `${siteUrl}${canonicalPath}`;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Mr Exporter" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {structuredData && (
@@ -60,13 +64,12 @@ const canonical = `${siteUrl}${canonicalPath}`;
     color: #1e293b;
     line-height: 1.6;
   }
-  main {
-    min-height: 60vh;
-  }
+  main { min-height: 60vh; }
   * { box-sizing: border-box; }
   a { color: #0ea5e9; }
-  h1, h2, h3, h4, h5, h6 {
-    color: #0f172a;
-    line-height: 1.3;
+  h1, h2, h3, h4, h5, h6 { color: #0f172a; line-height: 1.3; }
+  :focus-visible { outline: 3px solid #d5a94d; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
 </style>
