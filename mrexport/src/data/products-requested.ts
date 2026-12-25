@@ -83,6 +83,12 @@ export const requestedExportProducts: Product[] = [
         'Forecasts should distinguish firm purchase commitments from non-binding estimates. Share expected monthly demand, preferred loading windows and any seasonal constraints early enough for the supplier and logistics providers to plan. At the same time, avoid relying on unverified capacity claims; request current evidence for production allocation, stock and loading arrangements before committing to a shipment schedule.',
         'A long-term framework agreement can define specifications, order procedures, pricing mechanisms, inspection rules and dispute resolution while leaving each shipment subject to a confirmed purchase order. This approach supports consistency without removing the need to verify the actual product, legal permissions and logistics for every transaction.'
       ]}
+
+      { heading: '13. Port selection and shipment readiness', paragraphs: [
+        'Port selection should be based on the actual loading capability for the product and packaging, the availability of suitable storage, vessel or container schedules, draft and berth restrictions, and the destination route. Buyers should ask for the named loading point and confirm that the seller has permission and practical access to load there. A port name in a preliminary offer is not proof that a shipment slot or terminal allocation is available.',
+        'Before booking, coordinate the product readiness date, inspection appointment, packaging completion, customs procedures, container or vessel nomination and document cut-off dates. For heated bulk cargo, confirm that the terminal, vessel and receiving facility can maintain the required operating conditions. For drums or jumbo bags, confirm container suitability, payload, securing and protection against moisture or physical damage.',
+        'The shipment plan should identify the party responsible for each milestone and the documents needed to release cargo. Any change to loading point, route, vessel, packaging or shipment window should be reviewed for commercial, technical and compliance impact before it is accepted.'
+      ]}
     ],
     faqs: [
       { question: 'What is the HS code for petroleum bitumen?', answer: 'HS 271320 is the international six-digit subheading generally used for petroleum bitumen. Confirm the exact product composition and the destination country’s national tariff code before customs entry.' },
@@ -167,6 +173,12 @@ export const requestedExportProducts: Product[] = [
         'Fuel buyers should maintain an approved-supplier process that covers legal identity, beneficial ownership, financial standing, product quality systems, terminal arrangements and relevant trade-control screening. Supplier approval should be refreshed when ownership, origin, banking arrangements, vessel interests or the applicable regulatory environment changes.',
         'For operational continuity, maintain a documented plan for alternative supply, inventory coverage, quality monitoring and emergency response. A procurement team should understand the lead time for testing, nomination, vessel scheduling and customs clearance, rather than treating delivery as a simple dispatch event. Contingency planning should never involve concealing the true origin or parties to a transaction.',
         'Any contemplated Iranian-origin petroleum transaction requires independent, transaction-specific legal review. The fact that a product can be technically specified or physically transported does not establish that the sale, payment, insurance, carriage or import is lawful. If required authorizations or compliant service providers are unavailable, the transaction must not proceed.'
+      ]}
+
+      { heading: '13. Destination-market acceptance and end-user requirements', paragraphs: [
+        'Before negotiating a cargo, the importer should verify that the product can be legally imported and sold for the intended use in the destination market. Some jurisdictions distinguish road diesel from industrial gas oil, heating fuel or marine distillates and apply different tax, registration, labeling or quality rules. A product that is technically suitable for one engine or industrial process may not meet the legal specification for another use.',
+        'Ask the destination authority or a qualified local adviser which standard, sulfur limit, documentation and licensing apply. Confirm whether the importer must register as a fuel importer, maintain excise records, report quantities or provide environmental declarations. The customs tariff line should be checked against the actual composition and national tariff schedule; a six-digit HS reference alone does not settle every national requirement.',
+        'End users should also review compatibility with engines, storage systems and warranties. If a buyer requires a particular fuel standard, the purchase contract should make compliance a condition of acceptance and specify the test methods and evidence required.'
       ]}
     ],
     faqs: [
@@ -253,6 +265,12 @@ export const requestedExportProducts: Product[] = [
         'Plan a launch around a realistic shelf-life window, stock rotation, promotional demand and replenishment lead times. Collect feedback on taste, texture, pack opening, portion size and price positioning, and feed that information into the next specification review. If a recipe or package changes, update the technical file and ensure the label remains accurate.',
         'For international programs, coordinate the producer, exporter, importer, customs broker, freight forwarder and local distributor. Confirm who is responsible for label approval, product registration if applicable, import notifications, destination warehousing and market withdrawals. Clear responsibilities reduce the chance that a technically sound product is delayed because a commercial or regulatory step was overlooked.'
       ]}
+
+      { heading: '13. Customs classification and import readiness', paragraphs: [
+        'Bread and bakery products can be classified differently depending on their ingredients, composition, preparation, preservation and whether they are crisp, sweet, filled or otherwise prepared. HS 190590 is a possible reference for certain other bread and bakery products, but it should not be applied automatically to every loaf, flatbread, rusk or specialty product. The importer should provide a full ingredient list, product description, processing method and product photographs to a customs specialist.',
+        'Import readiness also includes checking whether the product is admissible from the stated origin and whether the facility, label, additives or health documents must be registered or pre-notified. Requirements may differ for shelf-stable, chilled, frozen and partially baked products. Verify the rules before production so that the selected recipe and packaging do not create a preventable border hold.',
+        'The final tariff code, food category, ingredient declaration and commercial description should be consistent across the invoice, packing list, certificate and customs entry. Where a tariff ruling or written classification opinion is available, consider obtaining it before a recurring supply program begins.'
+      ]}
     ],
     faqs: [
       { question: 'What is the HS code for Iranian bread?', answer: 'Some bread and bakery products may fall under heading 1905, including 190590 for certain other bakers’ wares. The exact code depends on the finished product and destination tariff.' },
@@ -337,6 +355,12 @@ export const requestedExportProducts: Product[] = [
         'Industrial buyers should plan sodium sulfate procurement around consumption rate, safety stock, warehouse capacity, lead time and the consequences of a delayed shipment. Bagged product requires sufficient covered storage and safe handling capacity; bulk material requires compatible silos, conveying systems and dust controls. Packaging choice should match the receiving site, not only the supplier’s preferred loading method.',
         'For recurring orders, agree a forecast process and define how far ahead firm nominations must be made. Ask the supplier to notify the buyer before any change in production site, process, grade, packaging or raw-material source that could affect quality. Periodic review of COAs can identify drift in assay, moisture or impurity levels before it creates a production problem.',
         'A supplier scorecard can track conformity, on-time delivery, document accuracy, packaging condition and response to corrective actions. It should support continuous improvement rather than replace shipment-by-shipment verification. Each order still needs a current specification, batch evidence, correct customs classification and transport documents.'
+      ]}
+
+      { heading: '13. Product identity and customs documentation consistency', paragraphs: [
+        'Chemical products should be described consistently across the technical data sheet, safety data sheet, certificate of analysis, invoice, packing list and customs declaration. For sodium sulfate, the buyer should confirm whether the material is anhydrous or hydrated, its chemical identity, assay, moisture and any additives or impurities relevant to classification. A trade name alone may not provide enough information for customs or regulatory review.',
+        'HS 283311 is the six-digit reference generally associated with disodium sulfate, but the importing country may use additional national digits or interpret a specific preparation differently. Provide the broker with the molecular identity, composition, product form, intended use and current SDS. If the cargo is a mixture or formulated product rather than sodium sulfate of the stated identity, classification should be reviewed again.',
+        'Keep a controlled document set for each batch and ensure revisions are traceable. If the supplier changes the chemical form, grade or manufacturing process, request updated technical and safety documents before the next shipment rather than reusing an outdated file.'
       ]}
     ],
     faqs: [
@@ -431,6 +455,12 @@ export const requestedExportProducts: Product[] = [
         'Dried fruit is relatively lightweight compared with many bulk commodities, but packaging volume, moisture protection and product value make freight planning important. Confirm carton dimensions, pallet pattern, container payload, loading method and any restrictions on mixed products. Avoid loading fruit with strong-smelling cargo or materials that could contaminate food packaging.',
         'The landed-cost calculation should include product price, sorting and packing, export handling, inspection, freight, insurance, customs duty, taxes, broker fees, port charges, warehousing and domestic delivery. For products with a limited shelf-life window, include the cost of transit time and potential delays. A cheaper product can become more expensive if it arrives with insufficient remaining shelf life or requires additional testing.',
         'Agree temperature and humidity precautions where the product and route require them, and document who monitors container conditions. The importer should check the condition of seals, cartons and pallets at receipt and record any damage immediately. Clear evidence at delivery makes it easier to resolve freight or quality claims.'
+      ]}
+
+      { heading: '15. Destination market, admissibility and tariff preparation', paragraphs: [
+        'Before placing an order, confirm that the specific fruit and country of origin are admissible under the destination market’s plant-health and food-safety rules. Some destinations apply commodity-specific conditions, treatment requirements, inspection procedures or approved-facility rules. The importer should check current official requirements for the exact fruit species and processing method rather than assuming that dried products are exempt from all controls.',
+        'Prepare a product dossier containing the species and variety, processing description, ingredients, treatment status, country of origin, packaging format, shelf-life evidence and relevant test results. This information supports both food-safety review and customs classification. Dried grapes, dates and figs are generally classified outside heading 0813, while other dried fruits may fall under different subheadings within that heading. Mixtures and products with added ingredients need separate review.',
+        'Ask the customs broker to confirm the national tariff extension, duty rate, taxes, import permits and any required declarations before shipment. The final product description should be consistent across the sales contract, invoice, packing list, certificate of origin and health or phytosanitary documents where applicable.'
       ]}
     ],
     faqs: [
