@@ -47,31 +47,38 @@ const structuredData = [
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'How can international buyers request an export quotation?',
+        name: 'How do I request an export quotation?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Send a product inquiry with the required specification, quantity, destination country and preferred Incoterms. Product availability, supplier details, logistics and compliance are reviewed before a formal offer is issued.',
+          text: 'Send the product name, required specification or grade, quantity, destination country, preferred delivery basis (Incoterms) and target shipment window. The more precise the brief, the more useful the initial review can be.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Are HS codes and export requirements the same in every country?',
+        name: 'Are the HS codes shown on product pages final?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. HS classification and import requirements depend on the exact product composition, processing, intended use and destination-country tariff schedule. Buyers should confirm the final classification with a customs broker or competent authority.',
+          text: "HS references are provided as guidance, not binding customs rulings. Final classification depends on product composition, processing, function and the importing country's tariff schedule. Confirm it with a qualified customs professional or the relevant authority.",
         },
       },
       {
         '@type': 'Question',
-        name: 'Can every product be shipped to every destination?',
+        name: 'Can all listed products be exported to every country?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. Trade restrictions, sanctions, licensing, product standards, customs rules and transport availability vary by product, parties and destination. Every transaction is subject to screening and applicable law.',
+          text: 'No. Product eligibility and shipment feasibility depend on current sanctions, export controls, licensing, end-user screening, import rules, transport routes and other applicable requirements. Every proposed transaction requires case-specific compliance review.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What should an importer include in the first enquiry?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Include technical requirements, quantity, packaging, destination, required certificates or inspection, preferred Incoterms and payment expectations. Avoid sending confidential banking or identity documents through an unsecured first-contact channel.',
         },
       },
     ],
-  },
-];
+  }];
 ---
 
 <Layout
