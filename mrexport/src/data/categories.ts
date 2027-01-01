@@ -42,6 +42,14 @@ export const categories: Category[] = [
     imageIcon: 'building',
   },
   {
+    slug: 'tobacco-leaf',
+    name: 'Tobacco & Tobacco Leaf',
+    shortDescription: 'Unmanufactured tobacco leaf sourcing, Virginia tobacco grades, HS classification, export documentation and destination-market trade considerations.',
+    metaTitle: 'Iran Tobacco Leaf Export | Virginia Tobacco Sourcing & HS 2401 | Mr Exporter',
+    metaDescription: 'Explore Iranian unmanufactured tobacco leaf export information, including Virginia tobacco grades, HS 2401 classification, buyer specifications, export documents and market considerations.',
+    imageIcon: 'leaf',
+  },
+  {
     slug: 'shelf-stable-foods',
     name: 'Shelf-Stable Food Products',
     shortDescription: 'Dates, dried figs, bread, dried fruit, tomato paste, honey and dried barberries for international food buyers.',
