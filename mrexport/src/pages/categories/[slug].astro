@@ -59,17 +59,26 @@ const structuredData = {
 
     <div class="category-info">
       <h2>About {category.name} Export from Iran</h2>
-      <p>
-        Iran is a significant exporter of {category.name.toLowerCase()}, with products meeting international
-        quality standards. Mr Exporter connects international buyers with verified Iranian suppliers
-        across this category. All products listed above are available for export with proper documentation,
-        competitive pricing and flexible order quantities.
-      </p>
-      <p>
-        For inquiries about any product in this category, click the WhatsApp button to send us a
-        pre-filled inquiry. We respond with product specifications, pricing, minimum order quantities
-        and export terms. You manually send the message to begin the conversation.
-      </p>
+      {slug === 'tobacco-leaf' ? (
+        <>
+          <p>This section provides export information for unmanufactured tobacco leaf. Product eligibility, grade, origin, phytosanitary requirements, destination-country import rules and sanctions or other trade restrictions must be checked for each transaction.</p>
+          <p>The international HS heading 2401 covers unmanufactured tobacco; the applicable national tariff line and product description should be confirmed with the customs authority in the destination market.</p>
+        </>
+      ) : (
+        <>
+          <p>
+            Iran is a significant exporter of {category.name.toLowerCase()}, with products meeting international
+            quality standards. Mr Exporter connects international buyers with verified Iranian suppliers
+            across this category. All products listed above are available for export with proper documentation,
+            competitive pricing and flexible order quantities.
+          </p>
+          <p>
+            For inquiries about any product in this category, click the WhatsApp button to send us a
+            pre-filled inquiry. We respond with product specifications, pricing, minimum order quantities
+            and export terms. You manually send the message to begin the conversation.
+          </p>
+        </>
+      )}
     </div>
   </div>
 </Layout>
@@ -118,6 +127,7 @@ const structuredData = {
   font-weight: 800;
   margin-bottom: 1rem;
 }
+.guide-kicker{display:inline-block;color:#087b7c;font-size:.68rem;font-weight:850;letter-spacing:.14em;margin-bottom:.5rem}.guide-link{display:inline-block;margin-top:.7rem;padding:.8rem 1.1rem;background:#0a2b3b;color:#fff;text-decoration:none;font-weight:800;border-radius:.25rem}.guide-link:hover{background:#087b7c}
 .category-info p {
   font-size: 0.95rem;
   line-height: 1.7;
