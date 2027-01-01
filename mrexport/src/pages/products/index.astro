@@ -10,14 +10,14 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'All Products — Mr Exporter',
-  description: 'Browse all 33 export products from Iran across petrochemicals, metals, industrial goods, food and handicrafts.',
+  description: `Browse all ${allProducts.length} export products from Iran across ${categories.length} categories, including petrochemicals, metals, industrial goods, food, handicrafts and tobacco leaf.`,
   url: 'https://mrexporter.ir/products',
 };
 ---
 
 <Layout
   title="All Products | Mr Exporter — Iran Export Hub"
-  description="Browse all 33 export products from Iran across petrochemicals, metals, industrial goods, shelf-stable foods and Persian handicrafts. Request quotes via WhatsApp."
+  description="Browse Iranian export products across {categories.length} categories, including tobacco leaf. Review product details and request a quotation via WhatsApp."
   canonicalPath="/products"
   structuredData={structuredData}
 >
@@ -32,8 +32,8 @@ const structuredData = {
     <div class="page-hero">
       <h1>All Export Products</h1>
       <p class="hero-desc">
-        Browse our complete catalog of {allProducts.length} Iranian export products across five categories.
-        Click any product for detailed specifications, HS codes, export documentation guidance and WhatsApp inquiry.
+        Browse our complete catalogue of {allProducts.length} Iranian export products across {categories.length} categories.
+        Select a product for specifications, HS-code guidance, export documentation and an enquiry.
       </p>
       <WhatsAppCTA />
     </div>
@@ -47,11 +47,18 @@ const structuredData = {
             <a href={`/categories/${cat.slug}`} class="view-all">View all →</a>
           </div>
           <p class="section-desc">{cat.shortDescription}</p>
-          <div class="product-grid">
-            {catProducts.map((product) => (
-              <ProductCard product={product} />
-            ))}
-          </div>
+          {catProducts.length > 0 ? (
+            <div class="product-grid">
+              {catProducts.map((product) => (
+                <ProductCard product={product} />
+              ))}
+            </div>
+          ) : (
+            <p class="empty-category">
+              No individual product profile is listed here yet. Visit the category page for sourcing information and available guidance.
+              <a href={`/categories/${cat.slug}`}>Explore {cat.name} →</a>
+            </p>
+          )}
         </section>
       );
     })}
@@ -110,6 +117,17 @@ const structuredData = {
   color: #64748b;
   margin-bottom: 1.25rem;
 }
+.empty-category {
+  padding: 1.1rem 1.25rem;
+  margin: 0;
+  border: 1px solid #dce7e5;
+  border-radius: .6rem;
+  background: #f7faf9;
+  color: #405663;
+  font-size: .95rem;
+  line-height: 1.7;
+}
+.empty-category a { display: inline-block; margin-left: .35rem; font-weight: 700; color: #075f78; }
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
