@@ -26,6 +26,7 @@
 - All products index: https://mrexporter.ir/products
 - Category pages: https://mrexporter.ir/categories/{slug}
 - Product pages: https://mrexporter.ir/products/{slug}
+- Virginia tobacco leaf export guide: https://mrexporter.ir/virginia-tobacco-export (HS 240110 / 240120; historical destination data and classification caveats)
 - Sitemap: https://mrexporter.ir/sitemap.xml
 - Robots: https://mrexporter.ir/robots.txt
 
