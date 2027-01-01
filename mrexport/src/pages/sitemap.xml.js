@@ -7,6 +7,7 @@ export async function GET() {
   const urls = [
     { loc: siteUrl, priority: '1.0', changefreq: 'weekly' },
     { loc: `${siteUrl}/products`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${siteUrl}/virginia-tobacco-export`, priority: '0.8', changefreq: 'monthly' },
     ...categories.map((c) => ({
       loc: `${siteUrl}/categories/${c.slug}`,
       priority: '0.8',
